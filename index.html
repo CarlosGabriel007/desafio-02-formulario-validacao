@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário de inscrição - Programa Trilhas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-primary: #2135a6;
+      --brand-orange: #f3541c;
+      --brand-orange-hover: #e43a12;
+      --text-primary: #292524;
+      --text-secondary: #57534e;
+      --text-tertiary: #8f8881;
+      --surface-primary: #ffffff;
+      --stroke-default: #d6d3d1;
+      --semantic-error: #dc2626;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--surface-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* Coluna Esquerda - Formulário */
+    .form-section {
+      display: flex;
+      justify-content: center;
+      padding: 48px 32px;
+      background-color: var(--surface-primary);
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .form-header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+
+    form h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      background-color: var(--surface-primary);
+      border: 1px solid var(--stroke-default);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--brand-orange);
+      box-shadow: 0 0 0 3px rgba(243, 84, 28, 0.12);
+    }
+
+    /* Estado de Erro (Igual ao Figma) */
+    .input-group input.input-error {
+      border: 1.5px solid var(--semantic-error);
+    }
+
+    .input-group input.input-error:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .error-message {
+      font-size: 12px;
+      color: var(--semantic-error);
+      margin-top: 5px;
+      min-height: 16px;
+      display: none;
+    }
+
+    .error-message.visible {
+      display: block;
+    }
+
+    /* Checkbox Termos */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 24px;
+      margin-bottom: 28px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-orange);
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .checkbox-group a {
+      color: var(--brand-orange);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .checkbox-group a:hover {
+      text-decoration: underline;
+    }
+
+    /* Botões */
+    .button-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn {
+      height: 44px;
+      padding: 0 22px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--brand-orange);
+      border: 1px solid var(--brand-orange);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(243, 84, 28, 0.06);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-orange);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-orange-hover);
+    }
+
+    /* Coluna Direita - Painel Azul */
+    .illustration-section {
+      background-color: var(--brand-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 48px 32px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .illustration-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+
+    /* Rodapé Logos Trilhas | Inova Maranhão */
+    .brand-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .logo-trilhas {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #ffffff;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .divider {
+      opacity: 0.5;
+      font-size: 20px;
+    }
+
+    .logo-inova {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-inova strong {
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    .logo-inova small {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .illustration-section {
+        position: static;
+        height: auto;
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Coluna Esquerda: Formulário -->
+    <section class="form-section">
+      <div class="form-wrapper">
+        <header class="form-header">
+          <h1>Formulário de inscrição</h1>
+          <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+        </header>
+
+        <form id="inscricaoForm" novalidate>
+          <h2>Informações do participante</h2>
+
+          <!-- Nome completo -->
+          <div class="input-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Maria Silva" />
+          </div>
+
+          <!-- Data de nascimento (Validação Obrigatória) -->
+          <div class="input-group">
+            <label for="dataNascimento">Data de nascimento</label>
+            <input type="text" id="dataNascimento" name="dataNascimento" placeholder="06/05/2000" maxlength="10" />
+            <span class="error-message" id="erroData"></span>
+          </div>
+
+          <!-- CPF (Validação Obrigatória) -->
+          <div class="input-group">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" placeholder="123.456.789-00" maxlength="14" />
+            <span class="error-message" id="erroCpf"></span>
+          </div>
+
+          <!-- Sexo -->
+          <div class="input-group">
+            <label for="sexo">Sexo</label>
+            <div class="select-wrapper">
+              <select id="sexo" name="sexo">
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+                <option value="outro">Outro</option>
+                <option value="nao-informar">Prefiro não informar</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- E-mail (Validação Obrigatória) -->
+          <div class="input-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="daianesilva@gmail.com" />
+            <span class="error-message" id="erroEmail"></span>
+          </div>
+
+          <!-- Telefone (Validação Obrigatória) -->
+          <div class="input-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(98) 98888-8888" maxlength="15" />
+            <span class="error-message" id="erroTelefone"></span>
+          </div>
+
+          <!-- Termos e Condições -->
+          <div class="checkbox-group">
+            <input type="checkbox" id="termos" name="termos" />
+            <label for="termos">
+              Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>.
+            </label>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="button-group">
+            <button type="reset" class="btn btn-secondary">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Fazer inscrição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Ilustração Vetorial Integrada e Logos -->
+    <aside class="illustration-section">
+      <div class="illustration-content">
+        <svg class="hero-illustration" viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração estudante com notebook, livros, mochila e lápis">
+          <!-- Base circular clara -->
+          <ellipse cx="210" cy="285" rx="165" ry="62" fill="#EEF2FF" />
+          <!-- Nuvem branca -->
+          <path d="M72 108C72 99 79 92 88 92C91 84 99 78 108 78C120 78 129 87 130 99C137 100 142 106 142 113C142 121 135 127 127 127H86C78 127 72 121 72 113V108Z" fill="#FFFFFF" />
+          <!-- Lápis laranja grande à direita -->
+          <rect x="292" y="95" width="32" height="155" rx="4" fill="#F3541C" />
+          <rect x="292" y="82" width="32" height="16" rx="4" fill="#FCA5A5" />
+          <rect x="292" y="94" width="32" height="6" fill="#E2E8F0" />
+          <polygon points="292,250 324,250 308,284" fill="#FDE68A" />
+          <polygon points="303,273 313,273 308,284" fill="#1E293B" />
+          <!-- Mochila laranja à esquerda -->
+          <rect x="78" y="165" width="48" height="62" rx="14" fill="#F3541C" />
+          <rect x="86" y="192" width="32" height="26" rx="6" fill="#FB7185" />
+          <path d="M92 165V155C92 149 112 149 112 155V165" stroke="#FDBA74" stroke-width="5" stroke-linecap="round" />
+          <!-- Pilha de livros -->
+          <rect x="195" y="255" width="102" height="22" rx="4" fill="#1E3A8A" />
+          <rect x="200" y="259" width="92" height="14" rx="2" fill="#FFFFFF" />
+          <rect x="188" y="233" width="104" height="22" rx="4" fill="#3B82F6" />
+          <rect x="193" y="237" width="94" height="14" rx="2" fill="#EFF6FF" />
+          <rect x="198" y="211" width="98" height="22" rx="4" fill="#1D4ED8" />
+          <rect x="203" y="215" width="88" height="14" rx="2" fill="#FFFFFF" />
+          <!-- Console / Controle à esquerda -->
+          <rect x="98" y="242" width="64" height="24" rx="5" fill="#1E293B" />
+          <circle cx="114" cy="254" r="5" fill="#60A5FA" />
+          <rect x="128" y="251" width="24" height="6" rx="3" fill="#94A3B8" />
+          <!-- Estudante sentado -->
+          <!-- Pernas -->
+          <path d="M214 212L188 242L194 282" stroke="#1E293B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M234 212L212 246L218 286" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Tronco / Camiseta -->
+          <rect x="206" y="148" width="38" height="66" rx="14" fill="#2563EB" />
+          <!-- Cabeça e cabelo -->
+          <circle cx="225" cy="124" r="18" fill="#FDBA74" />
+          <path d="M207 122C207 109 216 102 227 102C238 102 244 110 243 120C236 115 220 115 207 122Z" fill="#1E293B" />
+          <!-- Óculos -->
+          <circle cx="218" cy="124" r="5" stroke="#1E293B" stroke-width="2" fill="#FFFFFF" />
+          <circle cx="231" cy="124" r="5" stroke="#1E293B" stroke-width="2" fill="#FFFFFF" />
+          <line x1="223" y1="124" x2="226" y2="124" stroke="#1E293B" stroke-width="2" />
+          <!-- Notebook -->
+          <polygon points="154,174 196,184 190,208 148,198" fill="#1E293B" />
+          <rect x="186" y="198" width="34" height="8" rx="3" fill="#475569" />
+          <!-- Braço segurando notebook -->
+          <path d="M216 164L198 196" stroke="#FDBA74" stroke-width="9" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <footer class="brand-footer">
+        <div class="logo-trilhas">
+          <span class="logo-icon">2</span>
+          <span class="logo-text">trilhas</span>
+        </div>
+        <span class="divider">|</span>
+        <div class="logo-inova">
+          <strong>INOVA</strong>
+          <small>Maranhão</small>
+        </div>
+      </footer>
+    </aside>
+  </main>
+
+  <script>
+    const form = document.getElementById('inscricaoForm');
+    const dataInput = document.getElementById('dataNascimento');
+    const cpfInput = document.getElementById('cpf');
+    const emailInput = document.getElementById('email');
+    const telefoneInput = document.getElementById('telefone');
+
+    // Funções auxiliares para exibir ou limpar erros
+    function mostrarErro(input, elementoErro, mensagem) {
+      input.classList.add('input-error');
+      elementoErro.textContent = mensagem;
+      elementoErro.classList.add('visible');
+    }
+
+    function limparErro(input, elementoErro) {
+      input.classList.remove('input-error');
+      elementoErro.textContent = '';
+      elementoErro.classList.remove('visible');
+    }
+
+    // Máscaras automáticas durante a digitação
+    dataInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length >= 5) {
+        v = v.replace(/^(\d{2})(\d{2})(\d{0,4}).*/, '$1/$2/$3');
+      } else if (v.length >= 3) {
+        v = v.replace(/^(\d{2})(\d{0,2})/, '$1/$2');
+      }
+      e.target.value = v;
+    });
+
+    cpfInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    telefoneInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      }
+      e.target.value = v;
+    });
+
+    // 1. Validação de Data de Nascimento (data real e não futura)
+    function validarDataNascimento(valor) {
+      const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+      const match = valor.match(regex);
+      if (!match) return false;
+
+      const dia = parseInt(match[1], 10);
+      const mes = parseInt(match[2], 10);
+      const ano = parseInt(match[3], 10);
+
+      if (mes < 1 || mes > 12 || dia < 1 || dia > 31 || ano < 1900) return false;
+
+      const dataObj = new Date(ano, mes - 1, dia);
+      if (
+        dataObj.getFullYear() !== ano ||
+        dataObj.getMonth() !== mes - 1 ||
+        dataObj.getDate() !== dia
+      ) {
+        return false;
+      }
+
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      if (dataObj > hoje) return false;
+
+      return true;
+    }
+
+    // 2. Validação de CPF (11 dígitos + cálculo oficial dos dígitos verificadores)
+    function validarCPF(cpf) {
+      const numeros = cpf.replace(/\D/g, '');
+      if (numeros.length !== 11) return false;
+      if (/^(\d)\1{10}$/.test(numeros)) return false;
+
+      let soma = 0;
+      for (let i = 0; i < 9; i++) {
+        soma += parseInt(numeros.charAt(i)) * (10 - i);
+      }
+      let resto = (soma * 10) % 11;
+      if (resto === 10 || resto === 11) resto = 0;
+      if (resto !== parseInt(numeros.charAt(9))) return false;
+
+      soma = 0;
+      for (let i = 0; i < 10; i++) {
+        soma += parseInt(numeros.charAt(i)) * (11 - i);
+      }
+      resto = (soma * 10) % 11;
+      if (resto === 10 || resto === 11) resto = 0;
+      if (resto !== parseInt(numeros.charAt(10))) return false;
+
+      return true;
+    }
+
+    // 3. Validação de E-mail
+    function validarEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email.trim());
+    }
+
+    // 4. Validação de Telefone (DDD + número: 10 ou 11 dígitos)
+    function validarTelefone(telefone) {
+      const apenasNumeros = telefone.replace(/\D/g, '');
+      return apenasNumeros.length === 10 || apenasNumeros.length === 11;
+    }
+
+    // Validação em tempo real ao sair do campo (blur)
+    dataInput.addEventListener('blur', () => {
+      const erro = document.getElementById('erroData');
+      if (!validarDataNascimento(dataInput.value)) {
+        mostrarErro(dataInput, erro, 'Insira uma data de nascimento válida');
+      } else {
+        limparErro(dataInput, erro);
+      }
+    });
+
+    cpfInput.addEventListener('blur', () => {
+      const erro = document.getElementById('erroCpf');
+      if (!validarCPF(cpfInput.value)) {
+        mostrarErro(cpfInput, erro, 'Insira um CPF válido');
+      } else {
+        limparErro(cpfInput, erro);
+      }
+    });
+
+    emailInput.addEventListener('blur', () => {
+      const erro = document.getElementById('erroEmail');
+      if (!validarEmail(emailInput.value)) {
+        mostrarErro(emailInput, erro, 'Insira um e-mail válido');
+      } else {
+        limparErro(emailInput, erro);
+      }
+    });
+
+    telefoneInput.addEventListener('blur', () => {
+      const erro = document.getElementById('erroTelefone');
+      if (!validarTelefone(telefoneInput.value)) {
+        mostrarErro(telefoneInput, erro, 'Insira um número de telefone válido');
+      } else {
+        limparErro(telefoneInput, erro);
+      }
+    });
+
+    // Validação completa no envio do formulário
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let formularioValido = true;
+
+      if (!validarDataNascimento(dataInput.value)) {
+        mostrarErro(dataInput, document.getElementById('erroData'), 'Insira uma data de nascimento válida');
+        formularioValido = false;
+      } else {
+        limparErro(dataInput, document.getElementById('erroData'));
+      }
+
+      if (!validarCPF(cpfInput.value)) {
+        mostrarErro(cpfInput, document.getElementById('erroCpf'), 'Insira um CPF válido');
+        formularioValido = false;
+      } else {
+        limparErro(cpfInput, document.getElementById('erroCpf'));
+      }
+
+      if (!validarEmail(emailInput.value)) {
+        mostrarErro(emailInput, document.getElementById('erroEmail'), 'Insira um e-mail válido');
+        formularioValido = false;
+      } else {
+        limparErro(emailInput, document.getElementById('erroEmail'));
+      }
+
+      if (!validarTelefone(telefoneInput.value)) {
+        mostrarErro(telefoneInput, document.getElementById('erroTelefone'), 'Insira um número de telefone válido');
+        formularioValido = false;
+      } else {
+        limparErro(telefoneInput, document.getElementById('erroTelefone'));
+      }
+
+      if (formularioValido) {
+        alert('Inscrição realizada com sucesso!');
+        form.reset();
+      }
+    });
+
+    // Limpar mensagens de erro ao clicar em Cancelar
+    form.addEventListener('reset', () => {
+      limparErro(dataInput, document.getElementById('erroData'));
+      limparErro(cpfInput, document.getElementById('erroCpf'));
+      limparErro(emailInput, document.getElementById('erroEmail'));
+      limparErro(telefoneInput, document.getElementById('erroTelefone'));
+    });
+  </script>
+</body>
+</html>
